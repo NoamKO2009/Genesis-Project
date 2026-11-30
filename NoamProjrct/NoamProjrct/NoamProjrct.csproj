@@ -96,6 +96,17 @@
     <Content Include="Login.aspx" />
     <Content Include="Styles\HomePage.css" />
     <Content Include="Styles\ShowUsers.css" />
+    <Content Include="Styles\BookFlight.css" />
+    <Content Include="Styles\Bookings.css" />
+    <Content Include="Styles\ChooseClass.css" />
+    <Content Include="Styles\Fleet.css" />
+    <Content Include="Styles\Flights.css" />
+    <Content Include="Styles\Insert.css" />
+    <Content Include="Styles\Login.css" />
+    <Content Include="Styles\OurFleet.css" />
+    <Content Include="Styles\Update.css" />
+    <Content Include="Styles\MyBookings.css" />
+    <Content Include="MyBookings.aspx" />
     <Content Include="Update.aspx" />
     <Content Include="Users.aspx" />
     <Content Include="Web.config" />
@@ -135,6 +146,13 @@
     </Compile>
     <Compile Include="Fleet.aspx.designer.cs">
       <DependentUpon>Fleet.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="MyBookings.aspx.cs">
+      <DependentUpon>MyBookings.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MyBookings.aspx.designer.cs">
+      <DependentUpon>MyBookings.aspx</DependentUpon>
     </Compile>
     <Compile Include="OurFleet.aspx.cs">
       <DependentUpon>OurFleet.aspx</DependentUpon>

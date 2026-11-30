@@ -6,25 +6,7 @@
     <title>Genesis Airways - דף הבית</title>
     <!-- ייבוא פונטים יוקרתיים מ-Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Playfair+Display:wght@500;700&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet" />
-    <link href="styles/HomePage.css" rel="stylesheet" type="text/css" />
-    <style>
-        .login-required-msg {
-            background: rgba(239, 68, 68, 0.1);
-            border: 1.5px solid rgba(248, 113, 113, 0.6);
-            color: #fca5a5;
-            padding: 15px;
-            border-radius: 12px;
-            text-align: center;
-            font-size: 16px;
-            font-weight: 600;
-            margin-top: 20px;
-        }
-        .login-required-msg a {
-            color: #d4af37;
-            text-decoration: underline;
-            font-weight: bold;
-        }
-    </style>
+    <link href="styles/HomePage.css?v=2" rel="stylesheet" type="text/css" />
 </head>
 <body>
     <form id="form1" runat="server">
@@ -54,6 +36,7 @@
                     <asp:Button ID="BtnLogin" runat="server" Text="התחבר" CssClass="btn-auth" OnClick="BtnLogin_Click" />
                     <asp:Button ID="BtnRegister" runat="server" Text="הירשם" CssClass="btn-auth" OnClick="BtnRegister_Click" />
                     <asp:Button ID="BtnUpdate" runat="server" Text="עדכון פרטים" CssClass="btn-auth" OnClick="BtnUpdate_Click" Visible="false" />
+                    <asp:Button ID="BtnMyBookings" runat="server" Text="ההזמנות שלי" CssClass="btn-auth" OnClick="BtnMyBookings_Click" Visible="false" />
                     <asp:Button ID="BtnLogout" runat="server" Text="התנתק" CssClass="btn-logout" OnClick="BtnLogout_Click" />
                 </div>
             </div>
@@ -102,7 +85,7 @@
 
                 <!-- הודעה שתוצג לאורחים בלבד -->
                 <asp:Panel ID="pnlLoginRequired" runat="server" Visible="false" CssClass="login-required-msg">
-                    עליך <a href="Login.aspx">להתחבר למערכת</a> על מנת לחפש ולהזמין טיסות.
+                    עליך <a href="Login.aspx">להתחבר</a> / <a href="Insert.aspx">להירשם</a> למערכת על מנת לחפש ולהזמין טיסות.
                 </asp:Panel>
             </div>
 

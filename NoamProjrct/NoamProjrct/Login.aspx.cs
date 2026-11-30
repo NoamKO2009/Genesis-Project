@@ -52,5 +52,9 @@ namespace NoamProjrct
         {
             Response.Redirect("HomePage.aspx");
         }
+        protected void ReturnToSignIn_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("Insert.aspx");
+        }
     }
 }

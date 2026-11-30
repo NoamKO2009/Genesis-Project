@@ -5,33 +5,7 @@
 <head runat="server">
     <title>Genesis Airways - הוספת טיסה חדשה</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Playfair+Display:wght@500;700&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet" />
-    <link href="styles/AddFlightCss.css" rel="stylesheet" type="text/css" />
-    <style>
-        /* הוספת התאמה ל-input[type="date"] שייראה בדיוק כמו שאר השדות היוקרתיים */
-        input[type="text"], input[type="date"], select, .search-box-select {
-            width: 100%;
-            padding: 13px 15px;
-            background-color: #1e293b;
-            border: 2px solid #334155;
-            color: white;
-            border-radius: 12px;
-            font-size: 15px;
-            font-family: 'Assistant', sans-serif;
-            outline: none;
-            transition: border-color 0.3s, box-shadow 0.3s;
-        }
-
-        input[type="text"]:focus, input[type="date"]:focus, select:focus, .search-box-select:focus {
-            border-color: #d4af37;
-            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
-        }
-
-        /* התאמת צבע האייקון של לוח השנה בדפדפנים תומכים */
-        input[type="date"]::-webkit-calendar-picker-indicator {
-            filter: invert(1) brightness(0.8) sepia(1) hue-rotate(5deg) saturate(3);
-            cursor: pointer;
-        }
-    </style>
+    <link href="styles/AddFlightCss.css?v=2" rel="stylesheet" type="text/css" />
 </head>
 <body>
     <form id="form1" runat="server">

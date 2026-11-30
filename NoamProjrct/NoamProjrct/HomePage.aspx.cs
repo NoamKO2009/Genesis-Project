@@ -26,6 +26,8 @@ namespace NoamProjrct
                     // מציג את כפתור החיפוש ומסתיר את הודעת הדרישה להתחברות
                     BtnSearch.Visible = true;
                     pnlLoginRequired.Visible = false;
+                    // "ההזמנות שלי" - רק למשתמש רגיל (למנהל יש דף הזמנות משלו)
+                    BtnMyBookings.Visible = !IsUserAdmin();
 
                     // הצגת כפתורי הניהול רק אם המשתמש הוא מנהל
                     BtnAdminShowUsers.Visible = IsUserAdmin();
@@ -45,6 +47,7 @@ namespace NoamProjrct
                     BtnAdminShowUsers.Visible = false;
                     BtnBookings.Visible = false;
                     pnlUserStats.Visible = false;
+                    BtnMyBookings.Visible = false;
 
                     // מסתיר את כפתור החיפוש ומציג הודעה שעליך להתחבר
                     BtnSearch.Visible = false;
@@ -303,6 +306,10 @@ namespace NoamProjrct
         {
             Session.Clear();
             Response.Redirect("HomePage.aspx");
+        }
+        protected void BtnMyBookings_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("MyBookings.aspx");
         }
     }
 }

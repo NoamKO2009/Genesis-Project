@@ -285,6 +285,19 @@ Economy 2,000 · Premium Economy 3,000 · Business 5,000 · First Class 8,000.
 **ש: מה קורה בהוספת טיסה?**
 ת: בודקים שכל השדות מולאו, ממירים את התאריך ל-`dd/MM/yyyy`, ומוסיפים שורה ל-`Flights`. `AvailableSeats` מקבל את אותו ערך כמו `TotalSeats` – כי בטיסה חדשה כל המקומות פנויים.
 
+### MyBookings (ההזמנות שלי)
+**ש: איך משתמש רואה רק את ההזמנות שלו?**
+ת: בדף `MyBookings.aspx` הפונקציה `LoadMyBookings` לוקחת את שם המשתמש מ-`Session["LoggedUser"]` (נשמר בהתחברות) ומריצה `SELECT ... FROM Bookings WHERE MyUsername = '<שם המשתמש>'`. לא צריך Session חדש.
+
+**ש: מי רואה את הכפתור "ההזמנות שלי"?**
+ת: רק משתמש מחובר שאינו מנהל: `BtnMyBookings.Visible = !IsUserAdmin();`. למנהל יש את דף `Bookings` עם כל ההזמנות.
+
+**ש: איך מחושב הסיכום למעלה?**
+ת: שלוש שאילתות עם `ExecuteScalar`: `COUNT(*)` – כמה הזמנות, `SUM(Passengers)` – כמה נוסעים, `SUM(Points)` – כמה נקודות. רצות רק אם יש הזמנות (`Dr.HasRows`), כי בלי שורות `SUM` מחזיר ערך ריק.
+
+**ש: למה הכותרות בטבלה בעברית?**
+ת: `AutoGenerateColumns="False"` ובמקום זה `BoundField` לכל עמודה: `DataField` = שם העמודה במסד, `HeaderText` = מה שכתוב בכותרת.
+
 ### Fleet ו-OurFleet (מי אנחנו וצי החברה)
 **ש: איך מגיעים לדף צי החברה?**
 ת: לחיצה על הלוגו בדף הבית מעבירה ל-`Fleet.aspx` ("מי אנחנו"), ושם יש כפתור זהב "צי החברה" שמעביר ל-`OurFleet.aspx`.

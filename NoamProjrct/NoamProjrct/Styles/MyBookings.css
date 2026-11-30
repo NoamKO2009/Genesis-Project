@@ -1,0 +1,211 @@
+﻿/* ===== עיצוב הדף MyBookings.aspx ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+/* רקע כהה עם מעבר צבע מכחול לשחור */
+body {
+    font-family: 'Assistant', sans-serif;
+    background: linear-gradient(180deg, #13203b 0%, #0b0f19 45%, #070a12 100%);
+    background-attachment: fixed;
+    color: #ffffff;
+    direction: rtl;
+    text-align: right;
+    margin: 0;
+    padding: 40px 20px;
+    min-height: 100vh;
+}
+
+/* הקופסה הגדולה של הדף */
+.page-container {
+    max-width: 1300px;
+    width: 100%;
+    margin: 0 auto;
+    background: rgba(15, 23, 42, 0.97);
+    border: 2.5px solid rgba(212, 175, 55, 0.8);
+    padding: 45px 50px;
+    border-radius: 24px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.95);
+}
+
+/* כותרות */
+.brand-title {
+    text-align: center;
+    color: #ffffff;
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+}
+
+.page-title {
+    color: #d4af37;
+    font-family: 'Cinzel', serif;
+    font-size: 34px;
+    text-align: center;
+    margin: 0 0 8px 0;
+    font-weight: 900;
+}
+
+.page-subtitle {
+    color: #cbd5e1;
+    font-size: 17px;
+    text-align: center;
+    margin: 0 0 35px 0;
+}
+
+/* שורת הסיכום - שלוש קופסאות */
+.stats-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.stat-box {
+    flex: 1;
+    min-width: 180px;
+    max-width: 280px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-top: 3px solid #d4af37;
+    border-radius: 14px;
+    padding: 18px 20px;
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    color: #d4af37;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.stat-label {
+    display: block;
+    color: #cbd5e1;
+    font-size: 15px;
+    margin-top: 2px;
+}
+
+/* גלילה לצדדים אם הטבלה רחבה מהמסך */
+.table-wrapper {
+    overflow-x: auto;
+    width: 100%;
+}
+
+/* עיצוב טבלת ההזמנות - פינות מעוגלות */
+.grid-view-style {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #1e293b;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #334155;
+    font-family: 'Assistant', sans-serif;
+    direction: rtl;
+    text-align: right;
+}
+
+.grid-view-style th {
+    background-color: #0f172a;
+    color: #d4af37;
+    padding: 16px 20px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #d4af37;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.grid-view-style td {
+    padding: 16px 20px;
+    color: #e2e8f0;
+    border-bottom: 1px solid #334155;
+    font-size: 15px;
+    text-align: right;
+}
+
+.grid-view-style tr:last-child td {
+    border-bottom: none;
+}
+
+.grid-view-style tr:hover {
+    background-color: rgba(212, 175, 55, 0.06);
+}
+
+/* הודעה כשאין הזמנות */
+.empty-msg {
+    text-align: center;
+    background: #1e293b;
+    border: 1.5px dashed rgba(212, 175, 55, 0.5);
+    border-radius: 16px;
+    padding: 40px 20px;
+}
+
+.empty-icon {
+    font-size: 44px;
+    color: #d4af37;
+}
+
+.empty-msg p {
+    color: #cbd5e1;
+    font-size: 19px;
+    margin: 10px 0 22px 0;
+}
+
+/* כפתור זהב */
+.btn-gold {
+    background: linear-gradient(135deg, #d4af37 0%, #aa7c11 100%);
+    color: #0b0f19;
+    padding: 11px 28px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 16px;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 5px 18px rgba(212, 175, 55, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-gold:hover {
+    transform: translateY(-2px);
+}
+
+/* כפתור חזרה */
+.back-container {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.btn-back {
+    border: 1.5px solid rgba(203, 213, 225, 0.6);
+    color: #cbd5e1;
+    padding: 10px 24px;
+    border-radius: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.btn-back:hover {
+    border-color: #ffffff;
+    color: #ffffff;
+    background-color: rgba(203, 213, 225, 0.1);
+}
+
+/* מסך קטן (טלפון) */
+@media (max-width: 650px) {
+    .page-container {
+        padding: 30px 18px;
+    }
+
+    .page-title {
+        font-size: 28px;
+    }
+}

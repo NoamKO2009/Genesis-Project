@@ -385,3 +385,21 @@ body {
         background: #d4af37;
         color: #0b0f19;
     }
+
+/* ===== עיצוב נוסף שהיה בתוך הדף HomePage.aspx ===== */
+.login-required-msg {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1.5px solid rgba(248, 113, 113, 0.6);
+    color: #fca5a5;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 20px;
+}
+.login-required-msg a {
+    color: #d4af37;
+    text-decoration: underline;
+    font-weight: bold;
+}
