@@ -23,7 +23,13 @@ namespace NoamProjrct
         // מטרה: לשמור את שם המשתמש ב-Session["LoggedUser"]. כל שאר הדפים בודקים את הערך הזה כדי לדעת מי מחובר.
         protected void BtnLogin_Click(object sender, EventArgs e)
         {
-            string connString = @"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + Server.MapPath("") + "\\usersdb.accdb";
+            // אם אחד ה-Validators נכשל (שדה ריק) - לא ממשיכים
+            if (!Page.IsValid)
+            {
+                return;
+            }
+
+            string connString =@"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + Server.MapPath("") + "\\usersdb.accdb";
             string query = "SELECT COUNT(*) FROM Users WHERE Username = '" + txtUsername.Text + "' AND MyPassword = '" + txtPassword.Text + "'";
 
             OleDbConnection Con1 = new OleDbConnection(connString);

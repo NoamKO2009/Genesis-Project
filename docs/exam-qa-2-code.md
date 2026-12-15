@@ -285,6 +285,29 @@ Economy 2,000 · Premium Economy 3,000 · Business 5,000 · First Class 8,000.
 **ש: מה קורה בהוספת טיסה?**
 ת: בודקים שכל השדות מולאו, ממירים את התאריך ל-`dd/MM/yyyy`, ומוסיפים שורה ל-`Flights`. `AvailableSeats` מקבל את אותו ערך כמו `TotalSeats` – כי בטיסה חדשה כל המקומות פנויים.
 
+### Validators (בדיקת קלט ב-Login, Insert ו-UpdateTables)
+**ש: מה זה Validator?**
+ת: פקד של ASP.NET שבודק תיבה אחרת (`ControlToValidate`) ומציג הודעה (`ErrorMessage`) אם הערך לא תקין.
+
+**ש: באילו סוגים השתמשת?**
+ת: `RequiredFieldValidator` – השדה לא ריק. `RegularExpressionValidator` – הטקסט מתאים לתבנית (אימייל, טלפון, תאריך). `CompareValidator` – מספר גדול מ-0.
+
+**ש: למה צריך גם `if (!Page.IsValid)` בקוד?**
+ת: הבדיקה רצה קודם בדפדפן, אבל אפשר לעקוף אותה. `Page.IsValid` בודק שוב בשרת לפני שנוגעים במסד.
+
+**ש: מה עושה `CausesValidation="false"`?**
+ת: כפתור "חזרה" עובד גם כשהשדות ריקים, כי הוא לא מפעיל את הבדיקות.
+
+**ש: מה זה `ValidationGroup`?**
+ת: ב-`UpdateTables` יש שלושה טפסים בדף אחד. הקבוצה גורמת לכל כפתור לבדוק רק את השדות שלו.
+
+### UpdateTables (עדכון טבלאות – מנהל)
+**ש: מה הדף עושה?**
+ת: המנהל מוסיף עיר (`OriginDestination`), סוג מטוס (`AircraftType`) או רמת Elite (`MyEliteTier`). לפני ההוספה `IsExists` בודקת עם `COUNT(*)` שהערך לא קיים, ואז `InsertRow` מריצה `INSERT`.
+
+**ש: מה קורה אם משתמש רגיל מקליד את כתובת הדף?**
+ת: `Page_Load` קורא ל-`IsUserAdmin`. אם הוא לא מנהל – הוא מועבר לדף הבית.
+
 ### MyBookings (ההזמנות שלי)
 **ש: איך משתמש רואה רק את ההזמנות שלו?**
 ת: בדף `MyBookings.aspx` הפונקציה `LoadMyBookings` לוקחת את שם המשתמש מ-`Session["LoggedUser"]` (נשמר בהתחברות) ומריצה `SELECT ... FROM Bookings WHERE MyUsername = '<שם המשתמש>'`. לא צריך Session חדש.

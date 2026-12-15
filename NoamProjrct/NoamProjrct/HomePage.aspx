@@ -94,6 +94,7 @@
                 <asp:Button ID="BtnAdminPanel" runat="server" Text="🛠️ הוספת טיסה / פאנל ניהול" CssClass="btn-admin" OnClick="BtnAdminPanel_Click" />
                 <asp:Button ID="BtnAdminShowUsers" runat="server" Text="👥 ניהול משתמשים" CssClass="btn-admin" OnClick="BtnAdminShowUsers_Click" />
                 <asp:Button ID="BtnBookings" runat="server" Text="הזמנות" CssClass="btn-admin" OnClick="BtnBookings_Click" />
+                <asp:Button ID="BtnUpdateTables" runat="server" Text="🗂️ עדכון טבלאות" CssClass="btn-admin" OnClick="BtnUpdateTables_Click" />
             </div>
         </div>
     </form>

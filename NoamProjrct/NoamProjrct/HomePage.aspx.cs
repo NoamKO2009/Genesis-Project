@@ -33,6 +33,7 @@ namespace NoamProjrct
                     BtnAdminShowUsers.Visible = IsUserAdmin();
                     BtnAdminPanel.Visible = IsUserAdmin();
                     BtnBookings.Visible = IsUserAdmin();
+                    BtnUpdateTables.Visible = IsUserAdmin();
 
                     LoadUserStats();
                 }
@@ -46,6 +47,7 @@ namespace NoamProjrct
                     BtnAdminPanel.Visible = false;
                     BtnAdminShowUsers.Visible = false;
                     BtnBookings.Visible = false;
+                    BtnUpdateTables.Visible = false;
                     pnlUserStats.Visible = false;
                     BtnMyBookings.Visible = false;
 
@@ -297,6 +299,11 @@ namespace NoamProjrct
         protected void BtnBookings_Click(object sender, EventArgs e)
         {
             Response.Redirect("Bookings.aspx");
+        }
+
+        protected void BtnUpdateTables_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("UpdateTables.aspx");
         }
 
         // ===== BtnLogout_Click =====

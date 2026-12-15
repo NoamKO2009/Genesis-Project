@@ -107,6 +107,8 @@
     <Content Include="Styles\Update.css" />
     <Content Include="Styles\MyBookings.css" />
     <Content Include="MyBookings.aspx" />
+    <Content Include="Styles\UpdateTables.css" />
+    <Content Include="UpdateTables.aspx" />
     <Content Include="Update.aspx" />
     <Content Include="Users.aspx" />
     <Content Include="Web.config" />
@@ -146,6 +148,13 @@
     </Compile>
     <Compile Include="Fleet.aspx.designer.cs">
       <DependentUpon>Fleet.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="UpdateTables.aspx.cs">
+      <DependentUpon>UpdateTables.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UpdateTables.aspx.designer.cs">
+      <DependentUpon>UpdateTables.aspx</DependentUpon>
     </Compile>
     <Compile Include="MyBookings.aspx.cs">
       <DependentUpon>MyBookings.aspx</DependentUpon>

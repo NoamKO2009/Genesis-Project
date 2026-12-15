@@ -6,7 +6,7 @@
     <title>Genesis Airways - התחברות</title>
     <!-- ייבוא פונטים יוקרתיים ואלגנטיים מ-Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Playfair+Display:wght@500;700&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet" />
-    <link href="Styles/Login.css" rel="stylesheet" type="text/css" />
+    <link href="Styles/Login.css?v=2" rel="stylesheet" type="text/css" />
 
     <script type="text/javascript">
         function togglePassword() {
@@ -34,6 +34,7 @@
             <div class="form-group">
                 <label>שם משתמש:</label>
                 <asp:TextBox ID="txtUsername" runat="server" placeholder="הכנס שם משתמש"></asp:TextBox>
+                <asp:RequiredFieldValidator ID="valUsername" runat="server" ControlToValidate="txtUsername" ErrorMessage="חובה להזין שם משתמש" CssClass="validator-msg" Display="Dynamic"></asp:RequiredFieldValidator>
             </div>
 
             <div class="form-group">
@@ -42,6 +43,7 @@
                     <asp:TextBox ID="txtPassword" runat="server" TextMode="Password" placeholder="הכנס סיסמה"></asp:TextBox>
                     <button type="button" id="btnEye" class="btn-eye" onclick="togglePassword()" title="הצג סיסמה">👁️</button>
                 </div>
+                <asp:RequiredFieldValidator ID="valPassword" runat="server" ControlToValidate="txtPassword" ErrorMessage="חובה להזין סיסמה" CssClass="validator-msg" Display="Dynamic"></asp:RequiredFieldValidator>
             </div>
 
             <asp:Button ID="BtnSubmitLogin" runat="server" Text="התחבר" CssClass="btn-submit" OnClick="BtnLogin_Click" />
@@ -51,10 +53,10 @@
             </div>
 
             <div style="margin-top: 40px; text-align: center;">
-                <asp:Button ID="ReturnToHompage" runat="server" Text="← חזרה לדף הבית" CssClass="btn-top" OnClick="ReturnToHompage_Click" />
+                <asp:Button ID="ReturnToHompage" runat="server" Text="← חזרה לדף הבית" CssClass="btn-top" OnClick="ReturnToHompage_Click" CausesValidation="false" />
                 <br />
                 <br />
-                <asp:Button ID="ReturnToSignIn" runat="server" Text="איך לך חשבון← הירשם" CssClass="btn-top" OnClick="ReturnToSignIn_Click" />
+                <asp:Button ID="ReturnToSignIn" runat="server" Text="אין לך חשבון? הירשם ←" CssClass="btn-top" OnClick="ReturnToSignIn_Click" CausesValidation="false" />
             </div>
         </div>
     </form>

@@ -23,7 +23,13 @@ namespace NoamProjrct
         // מטרה: רישום משתמש חדש. כל משתמש חדש מתחיל ברמת Bronze, עם 0 נקודות, ולא מנהל (0).
         protected void Insertbutton(object sender, EventArgs e)
         {
-            string connString = @"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + Server.MapPath("") + "\\usersdb.accdb";
+            // אם אחד ה-Validators נכשל (שדה ריק או לא תקין) - לא ממשיכים
+            if (!Page.IsValid)
+            {
+                return;
+            }
+
+            string connString =@"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + Server.MapPath("") + "\\usersdb.accdb";
             string currentDate = DateTime.Now.ToString("dd/MM/yyyy");
 
             string sqlstring = "INSERT INTO users ([MyFirstName], [MyLastName], [Username], [MyEmail], [MyPassword], [MyPhone], [MyBirthDate], [MyRegistrationDate], [MyEliteTier], [MyElitePoints], [MyIsAdmin]) VALUES ('" +

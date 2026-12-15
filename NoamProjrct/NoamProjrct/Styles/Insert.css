@@ -127,3 +127,12 @@ input[type="text"]:focus, input[type="password"]:focus {
     color: #ffffff;
     background-color: rgba(203, 213, 225, 0.1);
 }
+
+/* הודעת שגיאה של Validator מתחת לשדה */
+.validator-msg {
+    display: block;
+    color: #fca5a5;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 6px;
+}
